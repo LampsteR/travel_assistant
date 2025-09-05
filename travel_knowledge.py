@@ -1,16 +1,15 @@
 """
-Travel Knowledge Base for India
-Comprehensive travel information including destinations, booking processes, 
-safety guidelines, and seasonal information.
+Travel Knowledge Base for India - Optimized for Groq API
+Comprehensive travel information optimized for fast retrieval and Groq's response patterns.
 """
 
-from typing import Dict, List, Any, Optional
+from typing import Dict, List, Any, Optional, Tuple
 from dataclasses import dataclass
 from datetime import datetime, timedelta
 from enum import Enum
 
 class TravelCategory(Enum):
-    """Travel categories"""
+    """Travel categories optimized for Groq"""
     HERITAGE = "heritage"
     ADVENTURE = "adventure"
     PILGRIMAGE = "pilgrimage"
@@ -31,7 +30,7 @@ class BookingType(Enum):
 
 @dataclass
 class Destination:
-    """Destination information"""
+    """Destination information optimized for Groq responses"""
     name: str
     state: str
     category: TravelCategory
@@ -43,10 +42,14 @@ class Destination:
     accessibility: str
     local_language: str
     emergency_contacts: Dict[str, str]
+    # Groq-optimized fields
+    quick_summary: str  # One-line description for fast responses
+    must_do: List[str]  # Top 3-5 activities
+    local_tips: List[str]  # Practical tips
 
 @dataclass
 class BookingProcess:
-    """Booking process information"""
+    """Booking process information optimized for Groq"""
     type: BookingType
     platforms: List[str]
     best_practices: List[str]
@@ -54,19 +57,25 @@ class BookingProcess:
     refund_process: str
     required_documents: List[str]
     tips: List[str]
+    # Groq-optimized fields
+    quick_steps: List[str]  # Simplified booking steps
+    common_mistakes: List[str]  # What to avoid
 
 @dataclass
 class SafetyGuideline:
-    """Safety guidelines"""
+    """Safety guidelines optimized for Groq"""
     category: str
     guidelines: List[str]
     emergency_numbers: List[str]
     local_customs: List[str]
     health_precautions: List[str]
     weather_warnings: List[str]
+    # Groq-optimized fields
+    priority_tips: List[str]  # Most important safety tips
+    quick_checklist: List[str]  # Safety checklist
 
-class IndiaTravelKnowledge:
-    """Comprehensive India travel knowledge base"""
+class GroqIndiaTravelKnowledge:
+    """Groq-optimized India travel knowledge base"""
     
     def __init__(self):
         self.destinations = self._initialize_destinations()
@@ -75,9 +84,33 @@ class IndiaTravelKnowledge:
         self.seasonal_info = self._initialize_seasonal_info()
         self.local_customs = self._initialize_local_customs()
         self.emergency_info = self._initialize_emergency_info()
+        # Groq-optimized lookup tables
+        self.quick_lookup = self._build_quick_lookup()
+    
+    def _build_quick_lookup(self) -> Dict[str, Any]:
+        """Build fast lookup tables for Groq responses"""
+        return {
+            "popular_destinations": ["Jaipur", "Goa", "Kerala", "Rajasthan", "Himachal Pradesh"],
+            "budget_ranges": {
+                "budget": "₹1000-3000 per day",
+                "mid_range": "₹3000-8000 per day", 
+                "luxury": "₹8000+ per day"
+            },
+            "seasons": {
+                "summer": "March-June",
+                "monsoon": "July-September", 
+                "winter": "October-February"
+            },
+            "emergency_numbers": {
+                "police": "100",
+                "fire": "101", 
+                "ambulance": "102",
+                "tourist_helpline": "1363"
+            }
+        }
     
     def _initialize_destinations(self) -> Dict[str, Destination]:
-        """Initialize destination database"""
+        """Initialize destination database optimized for Groq"""
         return {
             "varanasi": Destination(
                 name="Varanasi",
@@ -94,7 +127,10 @@ class IndiaTravelKnowledge:
                     "police": "100",
                     "hospital": "108",
                     "tourist_helpline": "1363"
-                }
+                },
+                quick_summary="Sacred city on the Ganges, spiritual heart of India",
+                must_do=["Attend Ganga Aarti", "Take boat ride at sunrise", "Visit Kashi Vishwanath Temple"],
+                local_tips=["Dress modestly", "Remove shoes at temples", "Bargain at local markets"]
             ),
             "jaipur": Destination(
                 name="Jaipur",
@@ -111,7 +147,10 @@ class IndiaTravelKnowledge:
                     "police": "100",
                     "hospital": "108",
                     "tourist_helpline": "1363"
-                }
+                },
+                quick_summary="Pink City, royal heritage, magnificent forts and palaces",
+                must_do=["Visit Amber Fort", "Explore City Palace", "Shop at Johari Bazaar"],
+                local_tips=["Try local sweets", "Wear comfortable shoes", "Visit early morning for better photos"]
             ),
             "goa": Destination(
                 name="Goa",
@@ -128,7 +167,10 @@ class IndiaTravelKnowledge:
                     "police": "100",
                     "hospital": "108",
                     "tourist_helpline": "1363"
-                }
+                },
+                quick_summary="Beach paradise with Portuguese heritage and vibrant nightlife",
+                must_do=["Relax on beaches", "Try water sports", "Explore Old Goa churches"],
+                local_tips=["Apply sunscreen", "Try local seafood", "Respect beach rules"]
             ),
             "shimla": Destination(
                 name="Shimla",
@@ -145,7 +187,10 @@ class IndiaTravelKnowledge:
                     "police": "100",
                     "hospital": "108",
                     "tourist_helpline": "1363"
-                }
+                },
+                quick_summary="Queen of Hills, colonial charm, scenic mountain views",
+                must_do=["Walk on Mall Road", "Take toy train", "Visit Kufri"],
+                local_tips=["Carry warm clothes", "Book toy train in advance", "Try local apples"]
             ),
             "kerala": Destination(
                 name="Kerala",
@@ -153,59 +198,28 @@ class IndiaTravelKnowledge:
                 category=TravelCategory.CULTURAL,
                 best_time=["October-March"],
                 duration="7-10 days",
-                budget_range="₹5000-20000 per day",
-                highlights=["Backwaters", "Ayurveda", "Beaches", "Hill stations", "Wildlife"],
+                budget_range="₹4000-12000 per day",
+                highlights=["Backwaters", "Ayurveda", "Hill stations", "Beaches", "Wildlife"],
                 safety_rating=5,
-                accessibility="Excellent",
+                accessibility="Good",
                 local_language="Malayalam, English",
                 emergency_contacts={
                     "police": "100",
                     "hospital": "108",
                     "tourist_helpline": "1363"
-                }
+                },
+                quick_summary="God's Own Country, backwaters, Ayurveda, and natural beauty",
+                must_do=["Houseboat in backwaters", "Ayurvedic treatment", "Visit Munnar hills"],
+                local_tips=["Book houseboats early", "Try Ayurvedic spa", "Carry rain gear"]
             ),
-            "ladakh": Destination(
-                name="Ladakh",
-                state="Ladakh",
-                category=TravelCategory.ADVENTURE,
-                best_time=["June-September"],
-                duration="8-12 days",
-                budget_range="₹6000-25000 per day",
-                highlights=["Pangong Lake", "Khardungla Pass", "Monasteries", "Trekking", "Buddhist culture"],
-                safety_rating=4,
-                accessibility="Moderate",
-                local_language="Ladakhi, Hindi",
-                emergency_contacts={
-                    "police": "100",
-                    "hospital": "108",
-                    "tourist_helpline": "1363"
-                }
-            ),
-            "mumbai": Destination(
-                name="Mumbai",
-                state="Maharashtra",
-                category=TravelCategory.URBAN,
-                best_time=["October-March"],
-                duration="3-5 days",
-                budget_range="₹5000-20000 per day",
-                highlights=["Gateway of India", "Marine Drive", "Juhu Beach", "Shopping", "Nightlife"],
-                safety_rating=3,
-                accessibility="Excellent",
-                local_language="Marathi, Hindi, English",
-                emergency_contacts={
-                    "police": "100",
-                    "hospital": "108",
-                    "tourist_helpline": "1363"
-                }
-            ),
-            "ranthambore": Destination(
-                name="Ranthambore",
+            "rajasthan": Destination(
+                name="Rajasthan",
                 state="Rajasthan",
-                category=TravelCategory.WILDLIFE,
-                best_time=["October-June"],
-                duration="3-4 days",
-                budget_range="₹8000-25000 per day",
-                highlights=["Tiger Safari", "Ranthambore Fort", "Wildlife photography", "Nature trails"],
+                category=TravelCategory.HERITAGE,
+                best_time=["October-March"],
+                duration="10-14 days",
+                budget_range="₹3000-15000 per day",
+                highlights=["Desert", "Forts", "Palaces", "Culture", "Camel safaris"],
                 safety_rating=4,
                 accessibility="Good",
                 local_language="Hindi, Rajasthani",
@@ -213,449 +227,397 @@ class IndiaTravelKnowledge:
                     "police": "100",
                     "hospital": "108",
                     "tourist_helpline": "1363"
-                }
+                },
+                quick_summary="Land of Kings, magnificent forts, desert landscapes, royal heritage",
+                must_do=["Desert safari in Jaisalmer", "Visit Mehrangarh Fort", "Stay in heritage hotels"],
+                local_tips=["Dress for desert climate", "Try local cuisine", "Book heritage hotels"]
             )
         }
     
     def _initialize_booking_processes(self) -> Dict[BookingType, BookingProcess]:
-        """Initialize booking process information"""
+        """Initialize booking processes optimized for Groq"""
         return {
             BookingType.FLIGHT: BookingProcess(
                 type=BookingType.FLIGHT,
-                platforms=["IndiGo", "Air India", "SpiceJet", "Vistara", "AirAsia India", "MakeMyTrip", "Goibibo"],
+                platforms=["MakeMyTrip", "Cleartrip", "Yatra", "Airline websites", "Skyscanner"],
                 best_practices=[
-                    "Book 2-3 months in advance for domestic flights",
-                    "Check multiple airlines for best prices",
-                    "Book on Tuesdays/Wednesdays for better deals",
-                    "Consider nearby airports for cheaper options",
-                    "Check baggage allowance before booking"
+                    "Book 2-3 months in advance for better prices",
+                    "Compare prices across multiple platforms",
+                    "Check airline websites for exclusive deals",
+                    "Consider flexible dates for better rates",
+                    "Sign up for airline newsletters for special offers"
                 ],
-                cancellation_policy="Varies by airline (usually 24-72 hours before departure)",
-                refund_process="Refund processed within 7-15 working days",
-                required_documents=["Aadhaar Card", "PAN Card", "Driving License", "Voter ID"],
+                cancellation_policy="Varies by airline, usually 24-48 hours before departure",
+                refund_process="Refunds processed within 7-14 business days",
+                required_documents=["Valid ID", "Passport (international)", "Visa (if required)"],
                 tips=[
-                    "Use incognito mode for price comparison",
-                    "Check for hidden charges",
-                    "Book return flights together for better deals",
-                    "Consider meal preferences during booking"
+                    "Check baggage allowance",
+                    "Arrive 2 hours early for domestic, 3 hours for international",
+                    "Download airline app for mobile check-in",
+                    "Keep boarding pass handy"
+                ],
+                quick_steps=[
+                    "Choose destination and dates",
+                    "Compare prices on multiple platforms", 
+                    "Select preferred airline",
+                    "Enter passenger details",
+                    "Make payment and confirm booking"
+                ],
+                common_mistakes=[
+                    "Booking too close to travel date",
+                    "Not checking baggage policies",
+                    "Ignoring cancellation terms",
+                    "Not verifying passenger details"
                 ]
             ),
             BookingType.HOTEL: BookingProcess(
                 type=BookingType.HOTEL,
-                platforms=["Booking.com", "Agoda", "MakeMyTrip", "Goibibo", "OYO", "Airbnb"],
+                platforms=["MakeMyTrip", "Booking.com", "Agoda", "OYO", "Airbnb"],
                 best_practices=[
-                    "Read recent reviews (last 3 months)",
-                    "Check location on map before booking",
-                    "Compare prices across platforms",
-                    "Book directly with hotel for better rates",
-                    "Check cancellation policy"
+                    "Read recent reviews before booking",
+                    "Check location on maps for convenience",
+                    "Look for properties with good cancellation policies",
+                    "Consider homestays for authentic local experiences",
+                    "Book directly with hotels for potential upgrades"
                 ],
-                cancellation_policy="Usually free cancellation 24-48 hours before check-in",
-                refund_process="Refund processed within 3-7 working days",
-                required_documents=["Aadhaar Card", "PAN Card", "Credit/Debit Card"],
+                cancellation_policy="Usually free cancellation up to 24-48 hours before check-in",
+                refund_process="Refunds processed within 3-7 business days",
+                required_documents=["Valid ID", "Credit card for security deposit"],
                 tips=[
-                    "Book during off-season for better rates",
-                    "Check for additional taxes and charges",
-                    "Verify check-in/check-out times",
-                    "Ask about early check-in/late check-out"
+                    "Check check-in/check-out times",
+                    "Confirm amenities and facilities",
+                    "Keep booking confirmation handy",
+                    "Contact hotel directly for special requests"
+                ],
+                quick_steps=[
+                    "Select destination and dates",
+                    "Filter by budget and preferences",
+                    "Read reviews and check location",
+                    "Compare prices and policies",
+                    "Book and confirm reservation"
+                ],
+                common_mistakes=[
+                    "Not checking location carefully",
+                    "Ignoring cancellation policies",
+                    "Not reading recent reviews",
+                    "Booking without checking amenities"
                 ]
             ),
             BookingType.TRAIN: BookingProcess(
                 type=BookingType.TRAIN,
-                platforms=["IRCTC", "RailYatri", "Confirmtkt", "Goibibo"],
+                platforms=["IRCTC", "RailYatri", "ConfirmTkt", "MakeMyTrip"],
                 best_practices=[
-                    "Book 4-6 months in advance for popular routes",
-                    "Check seat availability before booking",
-                    "Use Tatkal booking for last-minute travel",
-                    "Verify train schedule before booking"
+                    "Book through official IRCTC website",
+                    "Book 120 days in advance for better availability",
+                    "Check train schedules and routes",
+                    "Consider Tatkal booking for urgent travel",
+                    "Use IRCTC app for mobile booking"
                 ],
-                cancellation_policy="Free cancellation up to 24 hours before departure",
-                refund_process="Refund processed within 3-7 working days",
-                required_documents=["Aadhaar Card", "PAN Card", "IRCTC account"],
+                cancellation_policy="Cancellation charges apply based on timing",
+                refund_process="Refunds credited to original payment method",
+                required_documents=["Valid ID", "Mobile number for OTP"],
                 tips=[
-                    "Book AC classes for long journeys",
-                    "Check platform numbers before departure",
-                    "Keep emergency food and water",
-                    "Use IRCTC app for real-time updates"
-                ]
-            ),
-            BookingType.BUS: BookingProcess(
-                type=BookingType.BUS,
-                platforms=["RedBus", "Goibibo", "MakeMyTrip", "AbhiBus"],
-                best_practices=[
-                    "Book 1-2 weeks in advance",
-                    "Choose Volvo/AC buses for comfort",
-                    "Check bus operator reviews",
-                    "Verify pickup/drop points"
+                    "Check train status before travel",
+                    "Arrive at station 30 minutes early",
+                    "Keep digital ticket handy",
+                    "Check platform number"
                 ],
-                cancellation_policy="Usually free cancellation 2-4 hours before departure",
-                refund_process="Refund processed within 2-5 working days",
-                required_documents=["Aadhaar Card", "PAN Card"],
-                tips=[
-                    "Book front seats for less motion sickness",
-                    "Carry essential medicines",
-                    "Check bus amenities before booking",
-                    "Keep emergency contacts handy"
+                quick_steps=[
+                    "Login to IRCTC",
+                    "Enter source and destination",
+                    "Select travel date",
+                    "Choose train and class",
+                    "Enter passenger details and pay"
+                ],
+                common_mistakes=[
+                    "Not booking early enough",
+                    "Wrong passenger details",
+                    "Not checking train status",
+                    "Missing platform information"
                 ]
             )
         }
     
     def _initialize_safety_guidelines(self) -> Dict[str, SafetyGuideline]:
-        """Initialize safety guidelines"""
+        """Initialize safety guidelines optimized for Groq"""
         return {
             "general": SafetyGuideline(
                 category="General Safety",
                 guidelines=[
-                    "Always carry identification documents",
                     "Keep emergency contacts handy",
-                    "Avoid traveling alone at night",
-                    "Stay alert in crowded places",
-                    "Keep valuables secure",
-                    "Follow local laws and customs"
+                    "Share your itinerary with family/friends",
+                    "Be cautious with street food initially",
+                    "Keep copies of important documents",
+                    "Stay aware of local customs and dress codes",
+                    "Avoid isolated areas at night",
+                    "Use registered taxis and transport"
                 ],
-                emergency_numbers=["100 (Police)", "108 (Ambulance)", "101 (Fire)", "1363 (Tourist Helpline)"],
+                emergency_numbers=["100 (Police)", "101 (Fire)", "102 (Ambulance)", "1363 (Tourist Helpline)"],
                 local_customs=[
+                    "Dress modestly at religious sites",
                     "Remove shoes before entering temples",
-                    "Dress modestly in religious places",
-                    "Ask permission before taking photos",
-                    "Respect local traditions and customs"
+                    "Respect local traditions and festivals",
+                    "Ask permission before taking photos of people"
                 ],
                 health_precautions=[
-                    "Drink bottled or boiled water",
-                    "Avoid street food if you have sensitive stomach",
-                    "Carry basic medicines",
-                    "Get travel insurance"
+                    "Drink bottled or filtered water",
+                    "Eat at clean, busy restaurants",
+                    "Carry basic first aid kit",
+                    "Get travel insurance",
+                    "Check vaccination requirements"
                 ],
                 weather_warnings=[
-                    "Check weather forecast before travel",
-                    "Avoid travel during extreme weather",
+                    "Check weather forecasts",
                     "Carry appropriate clothing",
-                    "Stay hydrated in hot weather"
+                    "Be prepared for monsoon rains",
+                    "Avoid outdoor activities during extreme weather"
+                ],
+                priority_tips=[
+                    "Always keep emergency numbers saved",
+                    "Inform someone about your whereabouts",
+                    "Trust your instincts about safety"
+                ],
+                quick_checklist=[
+                    "Emergency contacts saved",
+                    "Documents copied",
+                    "Insurance purchased",
+                    "Weather checked",
+                    "Local customs researched"
                 ]
             ),
             "women_travelers": SafetyGuideline(
                 category="Women Travelers",
                 guidelines=[
-                    "Dress modestly to avoid unwanted attention",
+                    "Dress according to local customs",
                     "Avoid traveling alone at night",
-                    "Use registered taxis/ride-sharing apps",
+                    "Use women-only compartments on trains",
                     "Stay in well-lit, populated areas",
-                    "Trust your instincts",
-                    "Keep family/friends informed of your whereabouts"
+                    "Trust your instincts about situations"
                 ],
-                emergency_numbers=["100 (Police)", "1091 (Women Helpline)", "108 (Ambulance)"],
+                emergency_numbers=["100 (Police)", "1091 (Women Helpline)", "181 (Women Safety)"],
                 local_customs=[
-                    "Cover shoulders and knees in conservative areas",
-                    "Avoid direct eye contact with strangers",
-                    "Use female-only compartments in trains",
-                    "Stay in women-friendly accommodations"
+                    "Cover shoulders and knees at religious sites",
+                    "Avoid physical contact with strangers",
+                    "Be respectful of local gender norms"
                 ],
                 health_precautions=[
-                    "Carry sanitary products",
-                    "Know location of nearby hospitals",
-                    "Avoid accepting food/drinks from strangers",
-                    "Keep emergency contraception if needed"
+                    "Carry personal hygiene products",
+                    "Use trusted healthcare facilities",
+                    "Be cautious with local medications"
                 ],
-                weather_warnings=[
-                    "Carry appropriate clothing for weather",
-                    "Avoid isolated areas during bad weather",
-                    "Stay in well-lit areas during monsoon"
-                ]
-            ),
-            "adventure": SafetyGuideline(
-                category="Adventure Travel",
-                guidelines=[
-                    "Always hire licensed guides",
-                    "Check weather conditions before activities",
-                    "Carry proper safety equipment",
-                    "Inform someone about your itinerary",
-                    "Don't exceed your skill level",
-                    "Follow safety instructions carefully"
+                weather_warnings=["Dress appropriately for weather and culture"],
+                priority_tips=[
+                    "Stay connected with family/friends",
+                    "Use trusted transportation",
+                    "Avoid isolated areas"
                 ],
-                emergency_numbers=["100 (Police)", "108 (Ambulance)", "112 (Emergency)"],
-                local_customs=[
-                    "Respect local guides and porters",
-                    "Follow local trekking rules",
-                    "Don't litter in natural areas",
-                    "Respect wildlife and maintain distance"
-                ],
-                health_precautions=[
-                    "Get proper acclimatization for high altitude",
-                    "Carry first aid kit",
-                    "Stay hydrated",
-                    "Know symptoms of altitude sickness"
-                ],
-                weather_warnings=[
-                    "Check weather forecast for activities",
-                    "Avoid activities during storms",
-                    "Carry appropriate gear for weather",
-                    "Have backup plans for bad weather"
+                quick_checklist=[
+                    "Women helpline numbers saved",
+                    "Conservative clothing packed",
+                    "Trusted contacts informed",
+                    "Safe accommodation booked"
                 ]
             )
         }
     
     def _initialize_seasonal_info(self) -> Dict[str, Dict[str, Any]]:
-        """Initialize seasonal information"""
+        """Initialize seasonal information optimized for Groq"""
         return {
             "summer": {
                 "months": ["March", "April", "May", "June"],
                 "temperature_range": "25°C - 45°C",
-                "best_destinations": [
-                    "Shimla", "Manali", "Darjeeling", "Ooty", "Munnar", 
-                    "Kodaikanal", "Mussoorie", "Nainital", "Ladakh"
-                ],
-                "avoid_destinations": [
-                    "Rajasthan", "Delhi", "Mumbai", "Chennai", "Kolkata"
-                ],
+                "best_destinations": ["Shimla", "Manali", "Darjeeling", "Ooty", "Munnar", "Kodaikanal"],
+                "avoid_destinations": ["Rajasthan", "Delhi", "Mumbai", "Goa"],
                 "packing_tips": [
                     "Light cotton clothes",
                     "Sunscreen and hat",
+                    "Comfortable walking shoes",
                     "Sunglasses",
-                    "Water bottle",
-                    "Light jacket for hill stations"
+                    "Water bottle"
                 ],
                 "health_precautions": [
                     "Stay hydrated",
-                    "Avoid outdoor activities during peak hours",
-                    "Use sunscreen",
-                    "Carry ORS packets"
+                    "Avoid outdoor activities during peak heat",
+                    "Use sunscreen regularly",
+                    "Eat light meals",
+                    "Carry oral rehydration salts"
+                ],
+                "activities": [
+                    "Hill station visits",
+                    "Early morning sightseeing",
+                    "Indoor activities during peak heat",
+                    "Water activities"
                 ]
             },
             "monsoon": {
                 "months": ["July", "August", "September"],
-                "temperature_range": "20°C - 35°C",
-                "best_destinations": [
-                    "Kerala", "Goa", "Western Ghats", "Northeast India",
-                    "Munnar", "Coorg", "Shillong"
-                ],
-                "avoid_destinations": [
-                    "Desert regions", "High altitude areas", "Beach destinations"
-                ],
+                "temperature_range": "22°C - 35°C",
+                "best_destinations": ["Kerala", "Goa", "Munnar", "Coorg", "Cherrapunji"],
+                "avoid_destinations": ["Rajasthan", "Delhi", "Mumbai (flooding risk)"],
                 "packing_tips": [
-                    "Raincoat or umbrella",
-                    "Waterproof shoes",
+                    "Rain gear and umbrella",
                     "Quick-dry clothes",
-                    "Mosquito repellent",
-                    "Waterproof bag for electronics"
+                    "Waterproof bags",
+                    "Anti-fungal powder",
+                    "Mosquito repellent"
                 ],
                 "health_precautions": [
                     "Avoid street food",
-                    "Drink boiled water",
-                    "Carry anti-malarial medication",
-                    "Check for water-borne diseases"
+                    "Drink only bottled water",
+                    "Carry mosquito repellent",
+                    "Be cautious of waterborne diseases",
+                    "Keep feet dry"
+                ],
+                "activities": [
+                    "Backwater cruises",
+                    "Monsoon festivals",
+                    "Indoor cultural activities",
+                    "Photography of lush landscapes"
                 ]
             },
             "winter": {
                 "months": ["October", "November", "December", "January", "February"],
                 "temperature_range": "5°C - 25°C",
-                "best_destinations": [
-                    "Rajasthan", "Goa", "Kerala", "South India",
-                    "Wildlife parks", "Desert regions"
-                ],
-                "avoid_destinations": [
-                    "High altitude areas", "Ladakh", "Spiti Valley"
-                ],
+                "best_destinations": ["Rajasthan", "Goa", "Kerala", "Delhi", "Agra", "Varanasi"],
+                "avoid_destinations": ["Leh-Ladakh (too cold)", "High altitude areas"],
                 "packing_tips": [
-                    "Warm clothes and jackets",
-                    "Thermal wear",
-                    "Warm socks and gloves",
-                    "Moisturizer",
-                    "Lip balm"
+                    "Layered clothing",
+                    "Warm jacket",
+                    "Comfortable walking shoes",
+                    "Sunscreen (still needed)",
+                    "Moisturizer"
                 ],
                 "health_precautions": [
-                    "Layer clothing",
                     "Stay warm",
-                    "Carry cold medicines",
-                    "Check for respiratory issues"
+                    "Protect against cold winds",
+                    "Keep skin moisturized",
+                    "Stay hydrated despite cold weather"
+                ],
+                "activities": [
+                    "Desert safaris",
+                    "Heritage site visits",
+                    "Beach activities",
+                    "Festival celebrations",
+                    "Wildlife safaris"
                 ]
             }
         }
     
     def _initialize_local_customs(self) -> Dict[str, List[str]]:
-        """Initialize local customs and etiquette"""
+        """Initialize local customs optimized for Groq"""
         return {
-            "general_etiquette": [
-                "Greet with 'Namaste' with folded hands",
-                "Remove shoes before entering homes/temples",
+            "general": [
+                "Remove shoes before entering homes and temples",
                 "Use right hand for eating and giving/receiving items",
-                "Avoid public displays of affection",
-                "Dress modestly, especially in rural areas",
-                "Ask permission before taking photos of people"
+                "Dress modestly, especially at religious sites",
+                "Ask permission before taking photos of people",
+                "Respect local festivals and traditions"
             ],
-            "religious_places": [
-                "Cover head in Sikh gurdwaras",
-                "Remove shoes and leather items in temples",
-                "Dress conservatively",
-                "Maintain silence in prayer areas",
-                "Don't point feet towards deities",
-                "Follow specific customs for each religion"
+            "religious_sites": [
+                "Cover head at Sikh temples",
+                "Remove leather items at Jain temples",
+                "Dress conservatively at all religious places",
+                "Follow temple timings and rules",
+                "Donate appropriately at religious sites"
             ],
-            "dining_etiquette": [
+            "dining": [
                 "Wash hands before eating",
-                "Use right hand for eating",
+                "Try eating with hands (it's traditional)",
                 "Don't waste food",
-                "Try local cuisine respectfully",
-                "Ask about ingredients if you have allergies",
-                "Tip appropriately (10-15%)"
+                "Try local specialties",
+                "Be open to different flavors"
             ],
             "communication": [
-                "Speak softly and respectfully",
-                "Use formal language with elders",
-                "Avoid pointing with index finger",
-                "Nod head for yes, shake for no",
-                "Respect personal space",
-                "Learn basic local phrases"
+                "Learn basic Hindi greetings",
+                "Use respectful titles (Sir/Madam)",
+                "Be patient with language barriers",
+                "Use gestures and smiles",
+                "Download translation apps"
             ]
         }
     
     def _initialize_emergency_info(self) -> Dict[str, Any]:
-        """Initialize emergency information"""
+        """Initialize emergency information optimized for Groq"""
         return {
-            "emergency_numbers": {
+            "national_emergency": {
                 "police": "100",
-                "ambulance": "108",
                 "fire": "101",
-                "tourist_helpline": "1363",
-                "women_helpline": "1091",
-                "railway_helpline": "139",
-                "airport_helpline": "1800-111-111"
+                "ambulance": "102",
+                "tourist_helpline": "1363"
             },
-            "major_hospitals": {
-                "delhi": ["AIIMS", "Safdarjung Hospital", "Apollo Hospital"],
-                "mumbai": ["JJ Hospital", "KEM Hospital", "Lilavati Hospital"],
-                "bangalore": ["Victoria Hospital", "Manipal Hospital", "Fortis Hospital"],
-                "chennai": ["Government General Hospital", "Apollo Hospital", "Fortis Hospital"],
-                "kolkata": ["SSKM Hospital", "AMRI Hospital", "Apollo Hospital"]
+            "state_specific": {
+                "delhi": {"police": "100", "women_helpline": "1091"},
+                "mumbai": {"police": "100", "railway_helpline": "1512"},
+                "bangalore": {"police": "100", "traffic_helpline": "103"},
+                "kolkata": {"police": "100", "railway_helpline": "1512"}
             },
-            "embassies": {
-                "usa": "New Delhi, Mumbai, Chennai, Kolkata, Hyderabad",
-                "uk": "New Delhi, Mumbai, Chennai, Kolkata",
-                "canada": "New Delhi, Mumbai, Chandigarh",
-                "australia": "New Delhi, Mumbai, Chennai",
-                "germany": "New Delhi, Mumbai, Chennai, Kolkata"
+            "medical_emergency": {
+                "general": "108",
+                "private_hospitals": "Various numbers by city",
+                "pharmacy_24x7": "Check local directories"
+            },
+            "travel_emergency": {
+                "lost_passport": "Contact nearest embassy/consulate",
+                "lost_luggage": "Contact airline immediately",
+                "flight_delays": "Check airline website/app",
+                "hotel_issues": "Contact booking platform"
             }
         }
     
-    # Public methods for accessing knowledge
-    def get_destination_info(self, destination_name: str) -> Optional[Destination]:
-        """Get information about a specific destination"""
-        return self.destinations.get(destination_name.lower())
+    # Groq-optimized methods for fast retrieval
+    def get_destination_quick_info(self, destination_name: str) -> Optional[str]:
+        """Get quick summary for fast Groq responses"""
+        dest = self.destinations.get(destination_name.lower())
+        if dest:
+            return f"{dest.quick_summary}. Best time: {', '.join(dest.best_time)}. Budget: {dest.budget_range}. Must-do: {', '.join(dest.must_do[:3])}"
+        return None
     
-    def get_booking_process(self, booking_type: BookingType) -> Optional[BookingProcess]:
-        """Get booking process information"""
-        return self.booking_processes.get(booking_type)
+    def get_booking_quick_steps(self, booking_type: str) -> List[str]:
+        """Get quick booking steps for Groq responses"""
+        booking = self.booking_processes.get(BookingType(booking_type))
+        return booking.quick_steps if booking else []
     
-    def get_safety_guidelines(self, category: str) -> Optional[SafetyGuideline]:
-        """Get safety guidelines for a category"""
-        return self.safety_guidelines.get(category)
+    def get_safety_priority_tips(self, category: str = "general") -> List[str]:
+        """Get priority safety tips for Groq responses"""
+        safety = self.safety_guidelines.get(category)
+        return safety.priority_tips if safety else []
     
-    def get_seasonal_info(self, season: str) -> Optional[Dict[str, Any]]:
-        """Get seasonal information"""
-        return self.seasonal_info.get(season)
-    
-    def get_local_customs(self, category: str) -> List[str]:
-        """Get local customs for a category"""
-        return self.local_customs.get(category, [])
-    
-    def get_emergency_numbers(self) -> Dict[str, str]:
-        """Get emergency contact numbers"""
-        return self.emergency_info["emergency_numbers"]
-    
-    def search_destinations(self, category: TravelCategory = None, state: str = None) -> List[Destination]:
-        """Search destinations by category or state"""
-        results = []
-        for dest in self.destinations.values():
-            if category and dest.category != category:
-                continue
-            if state and dest.state.lower() != state.lower():
-                continue
-            results.append(dest)
-        return results
-    
-    def get_destinations_by_budget(self, budget_range: str) -> List[Destination]:
-        """Get destinations by budget range"""
-        results = []
-        for dest in self.destinations.values():
-            if budget_range.lower() in dest.budget_range.lower():
-                results.append(dest)
-        return results
+    def get_seasonal_quick_info(self, season: str) -> Optional[str]:
+        """Get quick seasonal info for Groq responses"""
+        season_info = self.seasonal_info.get(season.lower())
+        if season_info:
+            return f"{season.title()} season ({', '.join(season_info['months'])}): Best for {', '.join(season_info['best_destinations'][:3])}. Avoid {', '.join(season_info['avoid_destinations'][:2])}."
+        return None
 
-# Global knowledge base instance
-travel_knowledge = IndiaTravelKnowledge()
-
-# Export functions
-def get_travel_knowledge() -> IndiaTravelKnowledge:
-    """Get the global travel knowledge base"""
-    return travel_knowledge
+# Convenience functions for Groq integration
+def get_travel_knowledge() -> GroqIndiaTravelKnowledge:
+    """Get the global Groq travel knowledge instance"""
+    return GroqIndiaTravelKnowledge()
 
 def get_destination_info(destination_name: str) -> Optional[Destination]:
-    """Get information about a destination"""
-    return travel_knowledge.get_destination_info(destination_name)
+    """Get destination information optimized for Groq"""
+    knowledge = get_travel_knowledge()
+    return knowledge.destinations.get(destination_name.lower())
 
 def get_booking_tips(booking_type: BookingType) -> Optional[BookingProcess]:
-    """Get booking tips for a specific type"""
-    return travel_knowledge.get_booking_process(booking_type)
+    """Get booking tips optimized for Groq"""
+    knowledge = get_travel_knowledge()
+    return knowledge.booking_processes.get(booking_type)
 
-def get_safety_info(category: str) -> Optional[SafetyGuideline]:
-    """Get safety information for a category"""
-    return travel_knowledge.get_safety_guidelines(category)
+def get_safety_info(category: str = "general") -> Optional[SafetyGuideline]:
+    """Get safety information optimized for Groq"""
+    knowledge = get_travel_knowledge()
+    return knowledge.safety_guidelines.get(category)
 
 def get_seasonal_tips(season: str) -> Optional[Dict[str, Any]]:
-    """Get seasonal travel tips"""
-    return travel_knowledge.get_seasonal_info(season)
+    """Get seasonal tips optimized for Groq"""
+    knowledge = get_travel_knowledge()
+    return knowledge.seasonal_info.get(season.lower())
 
 def get_emergency_contacts() -> Dict[str, str]:
-    """Get emergency contact numbers"""
-    return travel_knowledge.get_emergency_numbers()
+    """Get emergency contacts optimized for Groq"""
+    knowledge = get_travel_knowledge()
+    return knowledge.emergency_info["national_emergency"]
 
-# Example usage functions
-def create_destination_summary(destination_name: str) -> str:
-    """Create a summary for a destination"""
-    dest = get_destination_info(destination_name)
-    if not dest:
-        return f"Destination '{destination_name}' not found in knowledge base."
-    
-    return f"""
-Destination: {dest.name}, {dest.state}
-Category: {dest.category.value}
-Best Time: {', '.join(dest.best_time)}
-Duration: {dest.duration}
-Budget: {dest.budget_range}
-Highlights: {', '.join(dest.highlights)}
-Safety Rating: {dest.safety_rating}/5
-Emergency Contacts: {dest.emergency_contacts}
-"""
-
-def create_booking_guide(booking_type: BookingType) -> str:
-    """Create a booking guide"""
-    process = get_booking_tips(booking_type)
-    if not process:
-        return f"Booking type '{booking_type.value}' not found."
-    
-    return f"""
-Booking Guide: {booking_type.value.title()}
-Platforms: {', '.join(process.platforms)}
-Best Practices:
-{chr(10).join(f'- {tip}' for tip in process.best_practices)}
-Tips:
-{chr(10).join(f'- {tip}' for tip in process.tips)}
-Required Documents: {', '.join(process.required_documents)}
-Cancellation Policy: {process.cancellation_policy}
-"""
-
-def create_safety_guide(category: str) -> str:
-    """Create a safety guide"""
-    safety = get_safety_info(category)
-    if not safety:
-        return f"Safety category '{category}' not found."
-    
-    return f"""
-Safety Guide: {safety.category}
-Guidelines:
-{chr(10).join(f'- {guideline}' for guideline in safety.guidelines)}
-Emergency Numbers: {', '.join(safety.emergency_numbers)}
-Local Customs:
-{chr(10).join(f'- {custom}' for custom in safety.local_customs)}
-Health Precautions:
-{chr(10).join(f'- {precaution}' for precaution in safety.health_precautions)}
-"""
+# Backward compatibility
+IndiaTravelKnowledge = GroqIndiaTravelKnowledge

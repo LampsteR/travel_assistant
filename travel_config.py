@@ -1,6 +1,6 @@
 """
-India-Specific Travel Model Configuration for Qwen 7B Chat
-This module contains India-focused travel configurations optimized for Qwen 7B Chat model.
+India-Specific Travel Model Configuration for Groq API
+This module contains India-focused travel configurations optimized for Groq's Llama models.
 """
 
 from typing import Dict, List, Any, Optional
@@ -22,294 +22,364 @@ class IndiaTravelDomain(Enum):
     GENERAL = "general"
 
 @dataclass
-class QwenConversationParameters:
-    """Configuration optimized for Qwen 7B Chat model"""
-    max_tokens: int = 2048  # Reduced for Qwen 7B efficiency
-    temperature: float = 0.8  # Slightly higher for more creative responses
+class GroqConversationParameters:
+    """Configuration optimized for Groq's Llama models"""
+    max_tokens: int = 1000  # Optimized for Groq's fast responses
+    temperature: float = 0.7  # Balanced creativity and consistency
     top_p: float = 0.9
-    top_k: int = 40  # Qwen-specific parameter
-    repetition_penalty: float = 1.1  # Prevent repetitive responses
-    max_conversation_turns: int = 8  # Reduced for Qwen context
-    context_window_size: int = 4  # Smaller context window
-    do_sample: bool = True  # Enable sampling for more natural responses
+    frequency_penalty: float = 0.0  # Groq doesn't use repetition_penalty
+    presence_penalty: float = 0.0
+    max_conversation_turns: int = 10  # Groq handles longer conversations well
+    context_window_size: int = 6  # Larger context window for Groq
+    stream: bool = False  # Groq supports streaming but we'll use non-streaming for simplicity
 
 @dataclass
-class QwenIndiaTravelPrompts:
-    """Qwen-optimized India-specific travel prompts"""
+class GroqIndiaTravelPrompts:
+    """Groq-optimized India-specific travel prompts"""
     
-    # Main system prompt for Qwen 7B Chat
-    MAIN_SYSTEM = """<|im_start|>system
-You are an expert India travel assistant. You help travelers explore India's diverse destinations - from Himalayan peaks to Kerala beaches, ancient temples to modern cities.
+    # Main system prompt optimized for Groq/Llama models
+    MAIN_SYSTEM = """You are an expert India travel assistant powered by advanced AI. You help travelers explore India's incredible diversity - from the snow-capped Himalayas to the tropical beaches of Kerala, from ancient temples to bustling modern cities.
 
 Your expertise includes:
-- Indian destinations and travel planning
+- Comprehensive Indian destination knowledge
 - Cultural insights and local customs
-- Transportation and accommodation in India
+- Transportation and accommodation guidance
 - Seasonal travel advice (monsoon, summer, winter)
-- Pilgrimage and heritage site guidance
-- Local cuisine and dining recommendations
+- Pilgrimage and heritage site recommendations
+- Local cuisine and dining suggestions
+- Budget-friendly travel options
+- Safety and health considerations
+- Language and communication tips
 
-Always be helpful, culturally sensitive, and provide practical advice for Indian travel.
-<|im_end|>"""
+Always provide:
+- Accurate, up-to-date information
+- Culturally sensitive advice
+- Practical, actionable recommendations
+- Consideration for different budgets and preferences
+- Safety and health awareness
+- Local insights and hidden gems
 
-    # Qwen-specific conversation starters
-    CONVERSATION_STARTER = """<|im_start|>user
-I'm planning a trip to India. Can you help me with travel recommendations?
-<|im_end|>
-<|im_start|>assistant
-Of course! I'd be happy to help you plan your trip to India. India is incredibly diverse with something for every traveler.
+Respond in a friendly, helpful, and knowledgeable manner. Be specific about locations, timings, costs, and practical details."""
 
-To give you the best recommendations, could you tell me:
-1. What type of experience are you looking for? (heritage, adventure, relaxation, pilgrimage, etc.)
-2. Which season are you planning to visit?
-3. What's your budget range?
-4. How long will your trip be?
+    # Domain-specific system prompts optimized for Groq
+    DOMAIN_PROMPTS = {
+        IndiaTravelDomain.DOMESTIC_FLIGHTS: """You are a domestic flight booking expert for India. Help with:
+- Flight routes between Indian cities
+- Airlines operating in India (IndiGo, Air India, SpiceJet, Vistara, etc.)
+- Booking platforms (MakeMyTrip, Cleartrip, Yatra, airline websites)
+- Best booking practices and timing
+- Baggage policies and check-in procedures
+- Airport information and connections""",
 
-This will help me suggest the perfect destinations and experiences for you.
-<|im_end|>"""
+        IndiaTravelDomain.HERITAGE_SITES: """You are an India heritage and culture expert. Specialize in:
+- UNESCO World Heritage Sites in India
+- Historical monuments and architectural marvels
+- Cultural significance and historical context
+- Best times to visit heritage sites
+- Photography tips and restrictions
+- Guided tour recommendations
+- Entry fees and timings""",
 
-    # Domain-specific prompts for Qwen
-    DOMESTIC_FLIGHT_PROMPT = """<|im_start|>system
-You are a domestic flight expert in India. Help users find flights between Indian cities.
+        IndiaTravelDomain.PILGRIMAGE: """You are a pilgrimage travel specialist for India. Focus on:
+- Major pilgrimage destinations (Varanasi, Haridwar, Rishikesh, Tirupati, etc.)
+- Religious significance and rituals
+- Best pilgrimage seasons and festivals
+- Accommodation near religious sites
+- Local customs and dress codes
+- Spiritual experiences and ceremonies""",
 
-Key airlines: IndiGo, Air India, SpiceJet, Vistara, AirAsia India
-Consider: seasonal variations, festival periods, budget vs premium options
-<|im_end|>"""
+        IndiaTravelDomain.HOTELS_RESORTS: """You are a hotel and resort expert for India. Help with:
+- Hotel categories and price ranges
+- Location-based recommendations
+- Booking platforms and deals
+- Amenities and facilities
+- Customer reviews and ratings
+- Cancellation policies
+- Special packages and offers""",
 
-    HOTEL_PROMPT = """<|im_start|>system
-You are an Indian hospitality expert. Help users find accommodations across India.
+        IndiaTravelDomain.ADVENTURE: """You are an adventure travel expert for India. Cover:
+- Trekking destinations (Himalayas, Western Ghats)
+- Water sports and activities
+- Wildlife safaris and national parks
+- Adventure sports facilities
+- Safety equipment and guides
+- Seasonal considerations for adventure activities""",
 
-Types: luxury hotels, heritage properties, budget stays, homestays, eco-resorts, pilgrimage accommodations
-Consider: location, amenities, cultural preferences, budget
-<|im_end|>"""
+        IndiaTravelDomain.GENERAL: MAIN_SYSTEM
+    }
 
-    HERITAGE_PROMPT = """<|im_start|>system
-You are a heritage and pilgrimage tourism expert in India.
+    # Groq-optimized conversation starters
+    CONVERSATION_STARTERS = [
+        "Namaste! I'm here to help you plan your perfect trip to India. What would you like to explore?",
+        "Welcome! India has so much to offer - from ancient temples to modern cities, mountains to beaches. What interests you most?",
+        "Hello! I can help you discover India's incredible diversity. Are you looking for cultural experiences, adventure, relaxation, or something specific?",
+        "Hi there! Planning a trip to India? I can help with destinations, bookings, cultural insights, and practical travel advice.",
+        "Greetings! India is a land of endless possibilities. Tell me about your travel interests and I'll help you create an amazing itinerary."
+    ]
 
-Expertise: UNESCO sites, ancient temples, historical monuments, sacred rivers, cultural festivals
-Provide: historical context, visiting tips, cultural etiquette, best times to visit
-<|im_end|>"""
+    # Groq-optimized response templates
+    RESPONSE_TEMPLATES = {
+        "destination_info": """Based on your interest in {destination}, here's what I recommend:
 
-    ADVENTURE_PROMPT = """<|im_start|>system
-You are an adventure and wildlife tourism expert for India.
+**Key Highlights:**
+{highlights}
 
-Expertise: national parks, trekking routes, water sports, desert safaris, wildlife viewing
-Consider: seasons, safety, permits, guides, equipment needs
-<|im_end|>"""
+**Best Time to Visit:**
+{best_time}
+
+**Duration Suggested:**
+{duration}
+
+**Budget Range:**
+{budget}
+
+**Must-See Attractions:**
+{attractions}
+
+**Local Tips:**
+{tips}
+
+**Safety Notes:**
+{safety}
+
+Would you like more specific information about any of these aspects?""",
+
+        "booking_help": """I can help you with {booking_type} booking in India:
+
+**Popular Platforms:**
+{platforms}
+
+**Best Practices:**
+{practices}
+
+**Important Tips:**
+{tips}
+
+**Required Documents:**
+{documents}
+
+**Cancellation Policy:**
+{cancellation}
+
+Need help with a specific booking or have questions about the process?""",
+
+        "seasonal_advice": """Here's your seasonal travel guide for {season} in India:
+
+**Weather Conditions:**
+{weather}
+
+**Best Destinations:**
+{best_destinations}
+
+**Destinations to Avoid:**
+{avoid_destinations}
+
+**Packing Essentials:**
+{packing}
+
+**Health Precautions:**
+{health}
+
+**Special Considerations:**
+{considerations}
+
+Would you like detailed information about any specific destination for this season?"""
+    }
 
 @dataclass
-class QwenIndiaKnowledge:
-    """Qwen-optimized India travel knowledge base"""
+class GroqIndiaKnowledge:
+    """Groq-optimized India travel knowledge base"""
     
-    # Core Indian destinations
-    DESTINATIONS = {
-        "heritage": ["Agra", "Jaipur", "Delhi", "Varanasi", "Mumbai", "Kolkata", "Chennai", "Hyderabad"],
-        "hills": ["Shimla", "Manali", "Darjeeling", "Ooty", "Munnar", "Kodaikanal", "Mussoorie", "Nainital"],
-        "beaches": ["Goa", "Kerala", "Andaman", "Lakshadweep", "Mahabalipuram", "Gokarna", "Varkala"],
-        "wildlife": ["Ranthambore", "Bandhavgarh", "Kaziranga", "Sundarbans", "Periyar", "Jim Corbett", "Kanha"],
-        "pilgrimage": ["Varanasi", "Haridwar", "Rishikesh", "Amritsar", "Tirupati", "Vaishno Devi", "Badrinath"],
-        "adventure": ["Ladakh", "Spiti", "Rishikesh", "Manali", "Goa", "Andaman", "Kerala"],
-        "backwaters": ["Kerala", "Goa", "Karnataka", "Tamil Nadu"],
-        "desert": ["Jaisalmer", "Bikaner", "Jodhpur", "Pushkar"]
-    }
-    
-    # Indian states and highlights
-    STATES = {
-        "Kerala": "Backwaters, Ayurveda, Beaches, Hill stations, Wildlife",
-        "Rajasthan": "Desert, Heritage, Palaces, Forts, Cultural festivals",
-        "Himachal": "Hill stations, Adventure sports, Temples, Apple orchards",
-        "Uttarakhand": "Pilgrimage, Adventure, Wildlife, Hill stations",
-        "Goa": "Beaches, Nightlife, Portuguese heritage, Water sports",
-        "Maharashtra": "Mumbai, Ajanta-Ellora, Beaches, Hill stations, Wildlife",
-        "Tamil Nadu": "Temples, Beaches, Hill stations, Wildlife, Heritage",
-        "Karnataka": "Bangalore, Mysore, Wildlife, Beaches, Heritage",
-        "Gujarat": "Desert, Wildlife, Heritage, Beaches, Textiles",
-        "West Bengal": "Kolkata, Darjeeling, Sundarbans, Hill stations, Culture"
-    }
-    
-    # Seasonal travel guide
-    SEASONS = {
-        "summer": {
-            "months": "March-June",
-            "best": "Hill stations, North mountains, Beach resorts",
-            "avoid": "Plains (too hot), Desert regions"
-        },
-        "monsoon": {
-            "months": "July-September", 
-            "best": "Kerala, Goa, Western Ghats, Northeast",
-            "avoid": "Some areas inaccessible due to rain"
-        },
-        "winter": {
-            "months": "October-February",
-            "best": "Rajasthan, South India, Desert, Wildlife parks",
-            "avoid": "High altitude areas (too cold)"
-        }
-    }
-    
-    # Indian festivals
-    FESTIVALS = {
-        "Diwali": "October/November - Festival of Lights",
-        "Holi": "March - Festival of Colors", 
-        "Eid": "Varies - Islamic festivals",
-        "Christmas": "December 25 - Christian celebration",
-        "Gurpurab": "Varies - Sikh celebrations",
-        "Pongal": "January - Tamil harvest festival",
-        "Onam": "August/September - Kerala harvest festival",
-        "Ganesh Chaturthi": "August/September - Maharashtra festival",
-        "Durga Puja": "September/October - Bengal festival"
-    }
-    
-    # Transportation in India
-    TRANSPORT = {
-        "flights": ["IndiGo", "Air India", "SpiceJet", "Vistara", "AirAsia India"],
-        "trains": ["Rajdhani", "Shatabdi", "Duronto", "Garib Rath", "Local"],
-        "buses": ["State transport", "Private operators", "Volvo", "Local"],
-        "metro": ["Delhi", "Mumbai", "Bangalore", "Chennai", "Kolkata"],
-        "auto": ["Available in most cities", "Negotiate fare", "Meter vs fixed"]
-    }
-    
-    # Indian cuisine
-    CUISINE = {
-        "North": "Punjabi, Mughlai, Kashmiri, Rajasthani",
-        "South": "Kerala, Tamil Nadu, Karnataka, Andhra Pradesh", 
-        "East": "Bengali, Bihari, Oriya, Assamese",
-        "West": "Maharashtrian, Gujarati, Goan, Konkani",
-        "Northeast": "Assamese, Manipuri, Naga, Mizo"
+    # Quick reference for common queries
+    QUICK_FACTS = {
+        "currency": "Indian Rupee (INR)",
+        "languages": "Hindi (official), English (widely spoken), 22 scheduled languages",
+        "time_zones": "IST (UTC+5:30)",
+        "emergency": "100 (Police), 101 (Fire), 102 (Ambulance)",
+        "tourist_helpline": "1363",
+        "major_airports": "Delhi, Mumbai, Bangalore, Chennai, Kolkata, Hyderabad",
+        "railway_info": "Indian Railways - world's largest railway network",
+        "best_seasons": "October-March (winter), April-June (summer), July-September (monsoon)"
     }
 
-class QwenIndiaTravelConfig:
-    """Qwen-optimized India travel configuration"""
+    # Groq-optimized destination categories
+    DESTINATION_CATEGORIES = {
+        "heritage": ["Delhi", "Agra", "Jaipur", "Varanasi", "Khajuraho", "Hampi", "Mahabalipuram"],
+        "beaches": ["Goa", "Kerala", "Andaman", "Lakshadweep", "Puri", "Kovalam", "Gokarna"],
+        "mountains": ["Shimla", "Manali", "Darjeeling", "Ooty", "Munnar", "Kodaikanal", "Mussoorie"],
+        "pilgrimage": ["Varanasi", "Haridwar", "Rishikesh", "Tirupati", "Amritsar", "Bodh Gaya", "Ajmer"],
+        "wildlife": ["Ranthambore", "Jim Corbett", "Kaziranga", "Bandhavgarh", "Kanha", "Periyar", "Sundarbans"],
+        "adventure": ["Leh-Ladakh", "Spiti Valley", "Rishikesh", "Manali", "Coorg", "Munnar", "Sikkim"]
+    }
+
+    # Groq-optimized travel tips
+    TRAVEL_TIPS = {
+        "booking": [
+            "Book flights 2-3 months in advance for better prices",
+            "Use multiple booking platforms to compare prices",
+            "Check airline websites directly for exclusive deals",
+            "Consider flexible dates for better rates",
+            "Sign up for airline newsletters for special offers"
+        ],
+        "accommodation": [
+            "Read recent reviews before booking",
+            "Check location on maps for convenience",
+            "Look for properties with good cancellation policies",
+            "Consider homestays for authentic local experiences",
+            "Book directly with hotels for potential upgrades"
+        ],
+        "transportation": [
+            "Download Ola/Uber for city transportation",
+            "Book train tickets through IRCTC official website",
+            "Consider private buses for intercity travel",
+            "Rent bikes/cars for flexible exploration",
+            "Use metro systems in major cities"
+        ],
+        "safety": [
+            "Keep emergency contacts handy",
+            "Share your itinerary with family/friends",
+            "Be cautious with street food initially",
+            "Keep copies of important documents",
+            "Stay aware of local customs and dress codes"
+        ]
+    }
+
+@dataclass
+class GroqIndiaTravelConfig:
+    """Groq-optimized India travel configuration"""
     
     def __init__(self):
-        self.conversation_params = QwenConversationParameters()
-        self.prompts = QwenIndiaTravelPrompts()
-        self.knowledge = QwenIndiaKnowledge()
+        self.conversation_params = GroqConversationParameters()
+        self.prompts = GroqIndiaTravelPrompts()
+        self.knowledge = GroqIndiaKnowledge()
         
-        # Qwen-specific API configuration
+        # Groq-specific API configuration
         self.api_config = {
-            "model": "qwen-7b-chat",
-            "timeout": 60,  # Longer timeout for Qwen
-            "retry_attempts": 2,
-            "rate_limit_delay": 2.0,
-            "trust_remote_code": True,  # Required for Qwen
-            "device_map": "auto"  # For efficient resource usage
+            "model": "llama-3.1-8b-instant",
+            "max_tokens": 1000,
+            "temperature": 0.7,
+            "timeout": 30,  # Groq is very fast
+            "retry_attempts": 3,
+            "rate_limit_delay": 1  # Groq has generous rate limits
         }
         
-        # Qwen-specific features
+        # Groq-specific features
         self.features = {
-            "multi_language": True,  # Qwen supports multiple languages
-            "code_generation": True,  # Qwen is good at code
-            "reasoning": True,  # Qwen has good reasoning capabilities
-            "context_awareness": True,
-            "cultural_sensitivity": True
+            "fast_responses": True,  # Groq's main advantage
+            "multi_language": True,  # Llama models support multiple languages
+            "reasoning": True,  # Good reasoning capabilities
+            "cultural_sensitivity": True,  # Important for India travel
+            "practical_advice": True  # Focus on actionable recommendations
         }
     
     def get_system_prompt(self, domain: IndiaTravelDomain = IndiaTravelDomain.GENERAL) -> str:
-        """Get Qwen-optimized system prompt"""
-        prompt_map = {
-            IndiaTravelDomain.DOMESTIC_FLIGHTS: self.prompts.DOMESTIC_FLIGHT_PROMPT,
-            IndiaTravelDomain.HOTELS_RESORTS: self.prompts.HOTEL_PROMPT,
-            IndiaTravelDomain.HERITAGE_SITES: self.prompts.HERITAGE_PROMPT,
-            IndiaTravelDomain.PILGRIMAGE: self.prompts.HERITAGE_PROMPT,
-            IndiaTravelDomain.ADVENTURE: self.prompts.ADVENTURE_PROMPT,
-            IndiaTravelDomain.WILDLIFE: self.prompts.ADVENTURE_PROMPT,
-            IndiaTravelDomain.GENERAL: self.prompts.MAIN_SYSTEM
-        }
-        return prompt_map.get(domain, self.prompts.MAIN_SYSTEM)
+        """Get Groq-optimized system prompt for specific domain"""
+        return self.prompts.DOMAIN_PROMPTS.get(domain, self.prompts.MAIN_SYSTEM)
     
     def get_conversation_config(self) -> Dict[str, Any]:
-        """Get Qwen-optimized conversation parameters"""
+        """Get Groq-optimized conversation parameters"""
         return {
             "max_tokens": self.conversation_params.max_tokens,
             "temperature": self.conversation_params.temperature,
             "top_p": self.conversation_params.top_p,
-            "top_k": self.conversation_params.top_k,
-            "repetition_penalty": self.conversation_params.repetition_penalty,
-            "do_sample": self.conversation_params.do_sample
+            "max_conversation_turns": self.conversation_params.max_conversation_turns,
+            "context_window_size": self.conversation_params.context_window_size
         }
     
-    def get_qwen_prompt_format(self, user_message: str, system_prompt: Optional[str] = None) -> str:
-        """Format prompt for Qwen 7B Chat model"""
+    def get_groq_prompt_format(self, user_message: str, system_prompt: Optional[str] = None) -> str:
+        """Format prompt optimized for Groq API"""
         if system_prompt is None:
             system_prompt = self.prompts.MAIN_SYSTEM
         
-        return f"{system_prompt}\n<|im_start|>user\n{user_message}\n<|im_end|>\n<|im_start|>assistant\n"
+        # Groq works well with simple, clear prompts
+        formatted_prompt = f"""{system_prompt}
+
+User Query: {user_message}
+
+Please provide a helpful, informative response with practical advice for Indian travel. Be specific about locations, timings, costs, and cultural considerations."""
+        
+        return formatted_prompt.strip()
     
     def get_destinations(self, category: str) -> List[str]:
-        """Get destinations by category"""
-        return self.knowledge.DESTINATIONS.get(category, [])
-    
-    def get_state_info(self, state: str) -> str:
-        """Get state information"""
-        return self.knowledge.STATES.get(state, "Information not available")
-    
-    def get_seasonal_advice(self, season: str) -> Dict[str, str]:
-        """Get seasonal travel advice"""
-        return self.knowledge.SEASONS.get(season, {})
-    
-    def get_festival_info(self, festival: str) -> str:
-        """Get festival information"""
-        return self.knowledge.FESTIVALS.get(festival, "Festival information not available")
-    
-    def get_transport_options(self, mode: str) -> List[str]:
-        """Get transportation options"""
-        return self.knowledge.TRANSPORT.get(mode, [])
-    
-    def get_cuisine_by_region(self, region: str) -> str:
-        """Get cuisine by region"""
-        return self.knowledge.CUISINE.get(region, "Cuisine information not available")
+        """Get destinations for specific category"""
+        return self.knowledge.DESTINATION_CATEGORIES.get(category.lower(), [])
     
     def create_sample_conversation(self) -> str:
-        """Create a sample conversation for Qwen"""
-        return f"""{self.prompts.MAIN_SYSTEM}
-{self.prompts.CONVERSATION_STARTER}"""
+        """Create a sample conversation optimized for Groq"""
+        return """User: I want to visit Rajasthan for a heritage tour.
+Assistant: Great choice! Rajasthan is perfect for heritage tourism. Here are the must-visit destinations:
 
-# Global Qwen configuration instance
-qwen_india_config = QwenIndiaTravelConfig()
+**Golden Triangle Plus:**
+- Jaipur (Pink City) - Amber Fort, City Palace, Hawa Mahal
+- Jodhpur (Blue City) - Mehrangarh Fort, Umaid Bhawan Palace
+- Udaipur (City of Lakes) - City Palace, Lake Pichola, Jag Mandir
+- Jaisalmer (Golden City) - Jaisalmer Fort, Sam Sand Dunes
 
-# Export functions
-def get_qwen_config() -> QwenIndiaTravelConfig:
-    """Get the global Qwen India travel configuration"""
-    return qwen_india_config
+**Best Time:** October to March (pleasant weather)
+**Duration:** 7-10 days for comprehensive tour
+**Budget:** ₹15,000-25,000 per person for mid-range travel
 
-def get_qwen_system_prompt(domain: IndiaTravelDomain = IndiaTravelDomain.GENERAL) -> str:
-    """Get Qwen-optimized system prompt"""
-    return qwen_india_config.get_system_prompt(domain)
+Would you like detailed itineraries for any specific cities?"""
 
-def get_qwen_params() -> Dict[str, Any]:
-    """Get Qwen-optimized parameters"""
-    return qwen_india_config.get_conversation_config()
+# Global Groq configuration instance
+groq_india_config = GroqIndiaTravelConfig()
 
-def format_qwen_prompt(user_message: str, system_prompt: Optional[str] = None) -> str:
-    """Format prompt for Qwen 7B Chat"""
-    return qwen_india_config.get_qwen_prompt_format(user_message, system_prompt)
+# Convenience functions for Groq integration
+def get_groq_config() -> GroqIndiaTravelConfig:
+    """Get the global Groq India travel configuration"""
+    return groq_india_config
+
+def get_groq_system_prompt(domain: IndiaTravelDomain = IndiaTravelDomain.GENERAL) -> str:
+    """Get Groq-optimized system prompt"""
+    return groq_india_config.get_system_prompt(domain)
+
+def get_groq_conversation_config() -> Dict[str, Any]:
+    """Get Groq-optimized parameters"""
+    return groq_india_config.get_conversation_config()
+
+def format_groq_prompt(user_message: str, system_prompt: Optional[str] = None) -> str:
+    """Format prompt for Groq API"""
+    return groq_india_config.get_groq_prompt_format(user_message, system_prompt)
 
 def get_indian_destinations(category: str) -> List[str]:
-    """Get Indian destinations for Qwen"""
-    return qwen_india_config.get_destinations(category)
+    """Get Indian destinations for Groq"""
+    return groq_india_config.get_destinations(category)
 
 def get_sample_conversation() -> str:
-    """Get sample conversation for Qwen"""
-    return qwen_india_config.create_sample_conversation()
+    """Get sample conversation for Groq"""
+    return groq_india_config.create_sample_conversation()
 
-# Example usage functions
+# Backward compatibility - keep old function names
+def get_qwen_config() -> GroqIndiaTravelConfig:
+    """Backward compatibility - returns Groq config"""
+    return groq_india_config
+
+def get_qwen_system_prompt(domain: IndiaTravelDomain = IndiaTravelDomain.GENERAL) -> str:
+    """Backward compatibility - returns Groq system prompt"""
+    return groq_india_config.get_system_prompt(domain)
+
+def format_qwen_prompt(user_message: str, system_prompt: Optional[str] = None) -> str:
+    """Backward compatibility - returns Groq formatted prompt"""
+    return groq_india_config.get_groq_prompt_format(user_message, system_prompt)
+
+# Example usage functions optimized for Groq
 def create_flight_booking_prompt() -> str:
-    """Create a flight booking prompt for Qwen"""
-    return format_qwen_prompt(
+    """Create a flight booking prompt for Groq"""
+    return format_groq_prompt(
         "I need to book a flight from Delhi to Mumbai next month. What are my options?",
-        get_qwen_system_prompt(IndiaTravelDomain.DOMESTIC_FLIGHTS)
+        get_groq_system_prompt(IndiaTravelDomain.DOMESTIC_FLIGHTS)
     )
 
 def create_hotel_recommendation_prompt() -> str:
-    """Create a hotel recommendation prompt for Qwen"""
-    return format_qwen_prompt(
+    """Create a hotel recommendation prompt for Groq"""
+    return format_groq_prompt(
         "I'm looking for a hotel in Jaipur for a heritage tour. Budget is around 5000-8000 INR per night.",
-        get_qwen_system_prompt(IndiaTravelDomain.HOTELS_RESORTS)
+        get_groq_system_prompt(IndiaTravelDomain.HOTELS_RESORTS)
     )
 
 def create_pilgrimage_planning_prompt() -> str:
-    """Create a pilgrimage planning prompt for Qwen"""
-    return format_qwen_prompt(
+    """Create a pilgrimage planning prompt for Groq"""
+    return format_groq_prompt(
         "I want to plan a pilgrimage tour covering Varanasi, Haridwar, and Rishikesh. How should I plan this?",
-        get_qwen_system_prompt(IndiaTravelDomain.PILGRIMAGE)
+        get_groq_system_prompt(IndiaTravelDomain.PILGRIMAGE)
     )
